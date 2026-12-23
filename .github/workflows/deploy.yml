@@ -3,8 +3,7 @@ name: Deploy Northstar Notes
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +22,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Install Rust
@@ -32,15 +31,13 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Install Trunk
-        uses: cargo-bins/cargo-binstall@main
-      - name: Install Trunk binary
-        run: cargo binstall trunk --no-confirm
+        run: cargo install trunk --locked
 
       - name: Build application
         working-directory: apps/leptos-notes
         run: trunk build --release
 
-      - name: Upload Pages artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: apps/leptos-notes/dist
@@ -52,6 +49,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
