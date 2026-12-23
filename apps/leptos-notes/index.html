@@ -1,0 +1,18 @@
+	<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="A fast, focused Rust-powered notes workspace." />
+    <title>Northstar — Notes</title>
+    <!-- Paint the dark background immediately, before the WASM has loaded. -->
+    <style>html{background:#0b1020}</style>
+    <!-- Fonts: one request, only the weights the UI uses, no @import chain. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" />
+    <link data-trunk rel="css" href="public/styles.css" />
+<link data-trunk rel="rust" href="Cargo.toml" data-wasm-opt="0" />  </head>
+  <body></body>
+</html>
